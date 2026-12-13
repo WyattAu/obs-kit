@@ -45,6 +45,18 @@ All notable changes to this project are documented here. Format:
 - `obs-slo` law harness (MS-8) property tests for L-1, L-2, L-3, L-4,
   L-9 in `crates/obs-slo/tests/laws.rs`; oracle (`src/oracle.rs`) and
   differential suite in `crates/obs-slo/tests/differential.rs`.
+- `obs-journey`: session and journey spans (ADR-0027, ADR-0028) with
+  the dual-timestamp queue/service split and its disclosure
+  (`SplitDisclosure`: exact, unsplit, queue-only, service-only, empty),
+  journey aggregation with per-phase counts and shard merge (L-2),
+  TTFB/TTLB byte markers with an ordering disclosure (catalog Q-2),
+  commit-wait marker counts with externally supplied (`feed`)
+  durations (Q-7), per-span variance attribution of the journey total
+  (Q-11), and the exact bucket-summary bridge from `obs-window`.
+- `obs-journey` law harness (MS-8) property tests for L-1, L-2, L-3,
+  L-4, L-8, L-9 in `crates/obs-journey/tests/laws.rs`; oracle
+  (`src/oracle.rs`) and differential suite in
+  `crates/obs-journey/tests/differential.rs`.
 - Wasm lane proof: the whole workspace builds for
   `wasm32-unknown-unknown` and `wasm32-wasip1` (build-only; no wasm test
   runner). Commands and results recorded in the README.

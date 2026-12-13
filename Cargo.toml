@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/obs-sample", "crates/obs-window", "crates/obs-slo"]
+members = ["crates/obs-sample", "crates/obs-window", "crates/obs-slo", "crates/obs-journey"]
 resolver = "3"
 
 [workspace.package]

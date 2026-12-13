@@ -200,6 +200,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "obs-journey"
+version = "0.1.0"
+dependencies = [
+ "obs-sample",
+ "obs-window",
+ "proptest",
+]
+
+[[package]]
 name = "obs-sample"
 version = "0.1.0"
 dependencies = [

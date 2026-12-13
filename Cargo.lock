@@ -209,6 +209,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "obs-slo"
+version = "0.1.0"
+dependencies = [
+ "obs-sample",
+ "obs-window",
+ "proptest",
+]
+
+[[package]]
 name = "obs-window"
 version = "0.1.0"
 dependencies = [

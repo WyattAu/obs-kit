@@ -1,0 +1,28 @@
+[package]
+name = "obs-slo"
+description = "SLI/SLO bookkeeping: error budgets, burn rates, multi-window conditions, dependency ceilings, coverage"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords = ["observability", "slo", "error-budget", "burn-rate"]
+categories = ["development-tools::profiling"]
+
+[dependencies]
+obs-sample.workspace = true
+obs-window.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.layers]
+tier = "L2" # depends on obs-window (L2) and obs-sample (L2); intra-workspace path dependencies
+
+[package.metadata.notes]
+oracle = "src/oracle.rs is the forever-reference for differential testing (MS-9)"
+evidence = "recorded: deterministic SLO bookkeeping over recorded windows; no wall-clock claims"

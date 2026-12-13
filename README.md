@@ -5,8 +5,8 @@ timestamped samples and the analytics that run over recorded windows.
 
 This repo is in the kit-freeze discipline: one crate, fully done, before the
 next one is founded. The plane's planned crates are `obs-sample`,
-`obs-window`, `obs-slo`, and `obs-journey`; `obs-sample` and `obs-window`
-exist today.
+`obs-window`, `obs-slo`, and `obs-journey`; `obs-sample`, `obs-window`, and
+`obs-slo` exist today.
 
 ## Crates
 
@@ -14,6 +14,7 @@ exist today.
 |-------|---------|------------|
 | `obs-sample` | timestamped sample records (value + ns + optional label/session), fixed-capacity ring views | ds-kit (`ds-ring`), percentile-kit (`nearest_rank`) |
 | `obs-window` | time-bucket aggregation over recorded samples: bucket summaries, violation counters, bad-minute marks, heatmaps, temporal clusters | `obs-sample` |
+| `obs-slo` | SLI/SLO bookkeeping: error-budget state, burn rate and acceleration, multi-window multi-burn-rate conditions, composite dependency ceiling, SLI coverage | `obs-sample`, `obs-window` |
 
 ## obs-sample
 
@@ -59,13 +60,42 @@ No wall-clock threshold is claimed or gated.
 
 Evidence class: `recorded` (deterministic arithmetic over recorded samples).
 
+## obs-slo
+
+`obs-slo` is the SRE budget formalism over recorded windows (ADR-0027,
+ADR-0028).
+
+- `WindowRead`: one evaluation interval with its event volume, its bad-event
+  count, and the volume's disclosure tier. `window_reads` bridges
+  `obs-window` threshold-violation buckets into window reads.
+- `budget_read` / `BudgetLedger`: error-budget state (allowed-bad versus
+  consumed-bad, remaining budget, exhausted flag); the ledger replays windows
+  with monotone consumed budget.
+- `burn_read` / `burn_series` / `burn_acceleration`: burn rate
+  (consumed over allowed) and its per-second derivative `d(burn)/dt` over
+  recorded windows (catalog W-5).
+- `multi_window_read`: paired fast/slow lookbacks with threshold pairs; the
+  policy fires only when both legs clear their thresholds (catalog W-4).
+- `composite_ceiling`: system SLO ceiling composed from dependency
+  availabilities, serial (product) or redundant (any-of), with the binding
+  dependency (catalog W-7).
+- `coverage_ratio`: journey registry x SLI registry inventory math, with
+  per-journey requirements deduplicated and uncovered requirements counted
+  (catalog W-6).
+- `oracle`: the forever-reference naive implementation used by the
+  differential tests (MS-9).
+
+Evidence class: `recorded` (deterministic arithmetic over recorded windows).
+
 ## Laws
 
 The observability law harness (ADR-0028) dispositions live in each crate's
 `REQUIREMENTS.md`, with the measurement tier declaration (MS-1).
 `obs-sample` property-tests L-1, L-2, L-3, L-4, L-9, L-18; `obs-window`
-property-tests L-1, L-2, L-3, L-4, L-9. L-8 is honored by construction in
-both: one timestamp per record, no wait/service merge.
+property-tests L-1, L-2, L-3, L-4, L-9; `obs-slo` property-tests L-1, L-2,
+L-3, L-4, L-9 and declares L-15 N/A (no SLI weighting is offered). L-8 is
+honored by construction in all three: one timestamp per record, no
+wait/service merge.
 
 ## Build
 
@@ -75,11 +105,28 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --all --check
 ```
 
+### Wasm lane proof
+
+`obs-sample`, `obs-window`, and `obs-slo` are wasm-lane crates (pure logic,
+no threads or kernel interfaces). The whole workspace builds for both wasm
+targets; this is build-only evidence (the workspace has no wasm test
+runner):
+
+```bash
+rustup target add wasm32-unknown-unknown wasm32-wasip1   # once
+CARGO_TARGET_DIR=$HOME/.cache/cargo-target-o3 cargo build --workspace --target wasm32-unknown-unknown
+CARGO_TARGET_DIR=$HOME/.cache/cargo-target-o3 cargo build --workspace --target wasm32-wasip1
+```
+
+Both commands finish with exit code 0 (recorded 2026-12-13). The target
+directory is private to this lane and never committed.
+
 ## Layout
 
 ```
 crates/obs-sample/   the crate (src, tests, REQUIREMENTS.md)
 crates/obs-window/   the crate (src, tests, REQUIREMENTS.md)
+crates/obs-slo/      the crate (src, tests, REQUIREMENTS.md)
 ```
 
 ## License

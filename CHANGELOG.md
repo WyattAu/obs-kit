@@ -34,3 +34,17 @@ All notable changes to this project are documented here. Format:
 - `obs-window` law harness (MS-8) property tests for L-1, L-2, L-3, L-4,
   L-9 in `crates/obs-window/tests/laws.rs`; oracle (`src/oracle.rs`) and
   differential suite in `crates/obs-window/tests/differential.rs`.
+- `obs-slo`: SLI/SLO bookkeeping (ADR-0027, ADR-0028) with
+  `WindowRead` (volume + bad count + tier, bridged from `obs-window`
+  violation buckets), error-budget state (`budget_read`) and a monotone
+  replay ledger (`BudgetLedger`), burn rate and per-second
+  `d(burn)/dt` acceleration (catalog W-5), paired fast/slow multi-window
+  multi-burn-rate conditions (W-4), the composite dependency ceiling
+  with serial/redundant composition (W-7), and the journey x SLI
+  coverage ratio (W-6).
+- `obs-slo` law harness (MS-8) property tests for L-1, L-2, L-3, L-4,
+  L-9 in `crates/obs-slo/tests/laws.rs`; oracle (`src/oracle.rs`) and
+  differential suite in `crates/obs-slo/tests/differential.rs`.
+- Wasm lane proof: the whole workspace builds for
+  `wasm32-unknown-unknown` and `wasm32-wasip1` (build-only; no wasm test
+  runner). Commands and results recorded in the README.

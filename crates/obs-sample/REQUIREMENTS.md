@@ -18,10 +18,11 @@ distribution reads carry their sample-count tier (L-4).
 
 ## Layer
 
-ADR-0027 assigns `obs-sample` L1. Its dependencies are `ds-ring` (L0) and
-`percentile-kit` (registered L2 in `estate-tiers.json`), so `check-layers.py`
-flags the percentile-kit edge until the registry or the assignment is
-reconciled. The declaration in `Cargo.toml` follows the ADR.
+`obs-sample` is L2. ADR-0027 assigned L1, but its dependency
+`percentile-kit` is registered L2 in `estate-tiers.json` and the layer rule
+(L(n) never depends on L(n+1)+) forbids the L1 edge; the registry is
+authoritative (docs/layers.md), so the crate, the registry entry, and the
+ADR amendment all say L2 (reconciled 2026-12-13). `ds-ring` is L0.
 
 ## Law harness (ADR-0028 L-1..L-19)
 

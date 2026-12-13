@@ -21,7 +21,7 @@ proptest.workspace = true
 workspace = true
 
 [package.metadata.layers]
-tier = "L1" # ADR-0027 assigns obs-sample L1 (ds-ring is L0, percentile-kit is L2 in estate-tiers.json)
+tier = "L2" # depends on percentile-kit (L2 in estate-tiers.json); ADR-0027 said L1, reconciled 2026-12-13
 
 [package.metadata.notes]
 oracle = "src/oracle.rs is the forever-reference for differential testing (MS-9)"

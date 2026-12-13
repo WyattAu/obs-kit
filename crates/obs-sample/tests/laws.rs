@@ -36,8 +36,11 @@ proptest! {
     }
 
     // L-1: a non-empty quantile read over a valid q always has a value.
+    // Finite samples only: an all-NaN window is legitimately empty after
+    // NaN exclusion (covered by the L-4 properties), and this property is
+    // about the non-empty case.
     #[test]
-    fn l1_nonempty_quantile_is_defined(samples in prop::collection::vec(sample_strategy(), 1..64), q in 0.0f64..=1.0) {
+    fn l1_nonempty_quantile_is_defined(samples in prop::collection::vec(finite_sample_strategy(), 1..64), q in 0.0f64..=1.0) {
         let ring = ring_from(&samples);
         let read = ring.quantile(q);
         prop_assert!(read.count > 0);

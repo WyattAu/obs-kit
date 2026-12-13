@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/obs-sample"]
+members = ["crates/obs-sample", "crates/obs-window"]
 resolver = "3"
 
 [workspace.package]
@@ -12,6 +12,7 @@ repository = "https://github.com/WyattAu/obs-kit"
 
 [workspace.dependencies]
 ds-ring = "0.2"
+obs-sample = { path = "crates/obs-sample" }
 percentile-kit = { version = "1.1", default-features = false }
 proptest = "1"
 

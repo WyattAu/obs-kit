@@ -25,3 +25,12 @@ All notable changes to this project are documented here. Format:
 - Law harness (MS-8) property tests for L-1, L-2, L-3, L-4, L-9, L-18 in
   `crates/obs-sample/tests/laws.rs`; differential suite in
   `crates/obs-sample/tests/differential.rs`.
+- `obs-window`: time-bucket aggregation over recorded samples (ADR-0027)
+  with `BucketSpan` (inclusive start, exclusive end, zero-width
+  degeneracy), per-bucket summaries (`BucketRead`), threshold violation
+  counters (catalog W-1), bad-minute marks with an inclusive
+  minimum-volume gate (W-2), time-x-value heatmap cells (W-3), and
+  deterministic temporal-cluster runs (W-15 pre-processing).
+- `obs-window` law harness (MS-8) property tests for L-1, L-2, L-3, L-4,
+  L-9 in `crates/obs-window/tests/laws.rs`; oracle (`src/oracle.rs`) and
+  differential suite in `crates/obs-window/tests/differential.rs`.

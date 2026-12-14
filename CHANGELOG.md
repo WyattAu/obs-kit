@@ -4,6 +4,23 @@ All notable changes to this project are documented here. Format:
 [Keep a Changelog](https://keepachangelog.com/); versions follow
 [semver](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- `obs-queue`: queueing decomposition and bounds (ADR-0028 family F1) with
+  `QueueSample` triple-timestamp records and the disclosed queue/service
+  split (catalog Q-1, L-8), `QueueAggregate` with per-phase counts and shard
+  merge (L-2, L-4), TTFB/TTLB write marks (Q-2), the validity-bounded Kingman
+  VUT wait approximation (Q-3), the min-plus vertical deviation delay bound
+  over sampled curves (Q-4), and Tene coordinated-omission correction over a
+  demand record (Q-8).
+- `obs-queue` law harness (MS-8) property tests for L-1, L-2, L-3, L-4, L-8,
+  L-9 in `crates/obs-queue/tests/laws.rs`; oracle (`src/oracle.rs`) and
+  differential suite in `crates/obs-queue/tests/differential.rs`.
+- Wasm lane proof extended to `obs-queue`: both wasm targets build and its
+  semantics suite runs under wasmtime.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added

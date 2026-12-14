@@ -1,0 +1,30 @@
+[package]
+name = "obs-queue"
+description = "Queueing decomposition and bounds: queue/service split, Kingman VUT, min-plus delay bound, coordinated-omission correction"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords = ["observability", "queueing", "latency", "network-calculus"]
+categories = ["development-tools::profiling"]
+
+[dependencies]
+obs-sample.workspace = true
+
+# proptest pulls rusty-fork -> wait-timeout, which does not compile for
+# wasm (io-lanes 2026-12-13): the property suite is a native-only test
+# dependency; the plain semantics tests still run under wasmtime.
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.layers]
+tier = "L2" # depends on obs-sample (L2); intra-workspace path dependency
+
+[package.metadata.notes]
+oracle = "src/oracle.rs is the forever-reference for differential testing (MS-9)"
+evidence = "recorded: deterministic arithmetic over recorded marks, curves, demand records, and variability parameters"

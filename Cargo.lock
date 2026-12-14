@@ -209,6 +209,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "obs-queue"
+version = "0.1.0"
+dependencies = [
+ "obs-sample",
+ "proptest",
+]
+
+[[package]]
 name = "obs-sample"
 version = "0.1.0"
 dependencies = [

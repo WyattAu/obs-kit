@@ -7,6 +7,7 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
+readme = "README.md"
 keywords = ["observability", "telemetry", "histogram", "bucketing"]
 categories = ["development-tools::profiling"]
 
@@ -21,6 +22,9 @@ proptest.workspace = true
 
 [lints]
 workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
 
 [package.metadata.layers]
 tier = "L2" # depends on obs-sample (L2); intra-workspace path dependency

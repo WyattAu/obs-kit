@@ -13,7 +13,10 @@ categories = ["development-tools::profiling"]
 [dependencies]
 obs-sample.workspace = true
 
-[dev-dependencies]
+# proptest pulls rusty-fork -> wait-timeout, which does not compile for
+# wasm (io-lanes 2026-12-13): the property suite is a native-only test
+# dependency; the plain semantics tests still run under wasmtime.
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
 proptest.workspace = true
 
 [lints]

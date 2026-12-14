@@ -7,6 +7,8 @@
 //! arithmetic path (one-pass `E[XY] - E[X]E[Y]` against the two-pass
 //! centered sums).
 
+#![cfg(not(target_family = "wasm"))]
+
 mod common;
 
 use common::{

@@ -2,6 +2,8 @@
 //! is compared with the naive reference on arbitrary samples, spans,
 //! thresholds, and axes.
 
+#![cfg(not(target_family = "wasm"))]
+
 mod common;
 
 use common::{

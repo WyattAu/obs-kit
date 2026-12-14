@@ -145,18 +145,21 @@ cargo fmt --all --check
 
 `obs-sample`, `obs-window`, `obs-slo`, and `obs-journey` are wasm-lane
 crates (pure logic, no threads or kernel interfaces). The whole workspace
-builds for both wasm targets; this is build-only evidence (the workspace
-has no wasm test runner):
+builds for both wasm targets and the unit tests run under wasmtime
+(`wasm32-wasip1`). `proptest` is native-only (`rusty-fork` -> `wait-timeout`
+does not compile for wasm), so the property suites are `cfg`-gated and the
+semantics suites run on wasm:
 
 ```bash
 rustup target add wasm32-unknown-unknown wasm32-wasip1   # once
-CARGO_TARGET_DIR=$HOME/.cache/cargo-target-p1 cargo build --workspace --target wasm32-unknown-unknown
-CARGO_TARGET_DIR=$HOME/.cache/cargo-target-p1 cargo build --workspace --target wasm32-wasip1
+CARGO_TARGET_DIR=$HOME/.cache/cargo-target-q2 cargo build --workspace --target wasm32-unknown-unknown
+CARGO_TARGET_DIR=$HOME/.cache/cargo-target-q2 CARGO_TARGET_WASM32_WASIP1_RUNNER=wasmtime \
+  cargo test --workspace --target wasm32-wasip1
 ```
 
-Both commands finish with exit code 0 (re-recorded 2026-12-13 with
-`obs-journey` in the workspace). The target directory is private to this
-lane and never committed.
+All commands finish with exit code 0 (re-recorded 2026-12-14: 53 tests +
+4 doc-tests under wasmtime). The target directory is private to this lane
+and never committed.
 
 ## Layout
 

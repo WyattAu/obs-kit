@@ -6,6 +6,8 @@
 //! a relative tolerance because the oracle deliberately takes a different
 //! arithmetic path (event-by-event accumulation, fraction-first burn).
 
+#![cfg(not(target_family = "wasm"))]
+
 mod common;
 
 use common::{

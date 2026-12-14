@@ -2,6 +2,8 @@
 //! claimed in REQUIREMENTS.md, each as a property where one is provable
 //! now.
 
+#![cfg(not(target_family = "wasm"))]
+
 mod common;
 
 use common::{

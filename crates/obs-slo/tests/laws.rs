@@ -1,6 +1,8 @@
 //! Law harness (MS-8): the L-1, L-2, L-3, L-4, and L-9 sections claimed
 //! in REQUIREMENTS.md, each as a property where one is provable now.
 
+#![cfg(not(target_family = "wasm"))]
+
 mod common;
 
 use common::{

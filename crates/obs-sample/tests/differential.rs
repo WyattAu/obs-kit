@@ -2,6 +2,8 @@
 //! the real ring is compared with the naive `Vec` reference after every
 //! push, for several capacities.
 
+#![cfg(not(target_family = "wasm"))]
+
 mod common;
 
 use common::{assert_samples_eq, delta_bits, read_bits, sample_bits, sample_strategy};

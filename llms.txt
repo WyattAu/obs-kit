@@ -1,0 +1,26 @@
+# obs-kit
+
+> Session and journey spans with dual timestamps: queue/service split, TTFB/TTLB, variance attribution, commit wait. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [obs-journey](https://docs.rs/obs-journey): v0.1.0, Session and journey spans with dual timestamps: queue/service split, TTFB/TTLB, variance attribution, commit wait
+- [obs-queue](https://docs.rs/obs-queue): v0.1.0, Queueing decomposition and bounds: queue/service split, Kingman VUT, min-plus delay bound, coordinated-omission correction
+- [obs-sample](https://docs.rs/obs-sample): v0.1.0, Timestamped observability sample records and fixed-capacity ring views
+- [obs-slo](https://docs.rs/obs-slo): v0.1.0, SLI/SLO bookkeeping: error budgets, burn rates, multi-window conditions, dependency ceilings, coverage
+- [obs-window](https://docs.rs/obs-window): v0.1.0, Time-bucket aggregation over recorded observability samples
+
+## Docs
+
+- [obs-kit site](https://obs-kit.wyattau.com/)
+- [Source](https://github.com/WyattAu/obs-kit)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
+
+## Related estate sites
+
+- [test-kit](https://test-kit.wyattau.com/): same estate area, Testing-rigor kit (roadmap Part 7 R-1): test-kit crate (busy_block_on executor p
+- [bench-kit](https://bench-kit.wyattau.com/): same estate area, Benchmarking-rigor kit (roadmap Part 7 R-2): bench-kit crate (deterministic fixt
+- [num-kit](https://num-kit.wyattau.com/): same estate area, Numerical computing kit: num-linalg (Gaussian elimination with partial pivoting,
+- [text-kit](https://text-kit.wyattau.com/): same estate area, Text processing kit: text-kit crate (char-boundary-safe truncate and grapheme/wo
+- [hash-kit](https://hash-kit.wyattau.com/): same estate area, Non-cryptographic hashing kit: hash-fast (streaming-correct FxHash, split-write 

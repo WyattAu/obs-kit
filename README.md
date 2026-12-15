@@ -4,8 +4,10 @@ Observability analytics plane for the WyattAu estate (ADR-0027, layer L1):
 timestamped samples and the analytics that run over recorded windows.
 
 This repo is in the kit-freeze discipline: one crate, fully done, before the
-next one is founded. The plane's planned crates are `obs-sample`,
-`obs-window`, `obs-slo`, `obs-journey`, and `obs-queue`; all five exist today.
+next one is founded. The plane's analytics crates are `obs-sample`,
+`obs-window`, `obs-slo`, `obs-journey`, and `obs-queue`; all five exist today,
+and `obs-export` carries the export path (OTLP-JSON spans, Prometheus text
+metrics) out of the process.
 
 ## Crates
 
@@ -16,6 +18,7 @@ next one is founded. The plane's planned crates are `obs-sample`,
 | `obs-slo` | SLI/SLO bookkeeping: error-budget state, burn rate and acceleration, multi-window multi-burn-rate conditions, composite dependency ceiling, SLI coverage | `obs-sample`, `obs-window` |
 | `obs-journey` | session/journey spans: queue/service split with dual timestamps, TTFB/TTLB, trace variance attribution, commit-wait markers, bucket-summary bridge | `obs-sample`, `obs-window` |
 | `obs-queue` | queueing decomposition and bounds: queue/service split, TTFB/TTLB, Kingman VUT (validity-bounded), min-plus delay bound, coordinated-omission correction | `obs-sample` |
+| `obs-export` | export path (encoding only): OTLP-shaped spans as OTLP-JSON, Prometheus text metric exposition | `obs-sample`, `obs-journey` |
 
 ## obs-sample
 
@@ -157,6 +160,32 @@ ADR-0028 family F1, catalog Q-1..Q-4 and Q-8).
 Evidence class: `recorded` (the demand record's issue times are captured by
 the load generator).
 
+## obs-export
+
+`obs-export` is the export path of the plane (ADR-0027, ADR-0028):
+encoding only, with no network, transport, retry, or queue in the crate.
+
+- `export_journey`: maps `obs-journey` spans to OTLP-shaped
+  `ResourceSpans`. `SpanData` is the typed span record (`traceId`,
+  `spanId`, `parentSpanId`, name, start/end ns, attributes, status) and
+  `to_json` emits OTLP-JSON (JSON only, no protobuf in v1; the documented
+  subset follows the proto3 JSON mapping: hex ids, decimal-string 64-bit
+  integers, integer status codes).
+- `Resource::journey` / `ResourceSpans::merge`: the journey counts
+  (spans, splittable, unsplittable, regressed, per-phase contributing
+  counts) and the disclosure tier ride on the resource (L-4); merging
+  exports is associative and commutative and equals exporting the merged
+  journey (L-2).
+- `MetricPoint` / `prometheus_text`: name, value, and labels in the
+  Prometheus text exposition format (`# HELP`, `# TYPE`, sample lines) for
+  `obs-slo` reads; labels serialize in key order and label values escape
+  `\`, `"`, and newline.
+- `oracle`: the forever-reference naive implementation used by the
+  differential tests (MS-9).
+
+Evidence class: `recorded` (deterministic serialization of recorded spans
+and metric reads).
+
 ## Laws
 
 The observability law harness (ADR-0028) dispositions live in each crate's
@@ -167,9 +196,12 @@ L-3, L-4, L-9 and declares L-15 N/A (no SLI weighting is offered);
 `obs-journey` property-tests L-1, L-2, L-3, L-4, L-8, L-9 and declares
 L-17 N/A (no occupancy or arrival-rate input). `obs-queue` property-tests
 L-1, L-2, L-3, L-4, L-8, L-9 and declares L-17 N/A (the wait is measured
-from marks, not decomposed through `L = lambda W`). L-8 is honored by
-construction in the first three (one timestamp per record, no wait/service
-merge) and is the central disclosure of `obs-journey` and `obs-queue`.
+from marks, not decomposed through `L = lambda W`). `obs-export`
+property-tests L-1, L-2, L-3, L-4, L-8 and declares L-17 N/A (no
+occupancy or arrival-rate input). L-8 is honored by construction in the
+sample/window/slo crates (one timestamp per record, no wait/service
+merge) and is the central disclosure of `obs-journey`, `obs-queue`, and
+`obs-export`.
 
 ## Build
 
@@ -181,8 +213,9 @@ cargo fmt --all --check
 
 ### Wasm lane proof
 
-`obs-sample`, `obs-window`, `obs-slo`, `obs-journey`, and `obs-queue` are
-wasm-lane crates (pure logic, no threads or kernel interfaces). The whole
+`obs-sample`, `obs-window`, `obs-slo`, `obs-journey`, `obs-queue`, and
+`obs-export` are wasm-lane crates (pure logic, no threads or kernel
+interfaces). The whole
 workspace builds for both wasm targets and the unit tests run under wasmtime
 (`wasm32-wasip1`). `proptest` is native-only (`rusty-fork` -> `wait-timeout`
 does not compile for wasm), so the property suites are `cfg`-gated and the
@@ -190,13 +223,13 @@ semantics suites run on wasm:
 
 ```bash
 rustup target add wasm32-unknown-unknown wasm32-wasip1   # once
-CARGO_TARGET_DIR=$HOME/.cache/cargo-target-q2 cargo build --workspace --target wasm32-unknown-unknown
-CARGO_TARGET_DIR=$HOME/.cache/cargo-target-q2 CARGO_TARGET_WASM32_WASIP1_RUNNER=wasmtime \
+CARGO_TARGET_DIR=$HOME/.cache/cargo-target-cc2 cargo build --workspace --target wasm32-unknown-unknown
+CARGO_TARGET_DIR=$HOME/.cache/cargo-target-cc2 CARGO_TARGET_WASM32_WASIP1_RUNNER=wasmtime \
   cargo test --workspace --target wasm32-wasip1
 ```
 
-All commands finish with exit code 0 (re-recorded 2026-12-14: 68 tests +
-5 doc-tests under wasmtime). The target directory is private to this lane
+All commands finish with exit code 0 (re-recorded 2026-12-15: 84 tests +
+6 doc-tests under wasmtime). The target directory is private to this lane
 and never committed.
 
 ## Layout
@@ -207,6 +240,7 @@ crates/obs-window/    the crate (src, tests, REQUIREMENTS.md)
 crates/obs-slo/       the crate (src, tests, REQUIREMENTS.md)
 crates/obs-journey/   the crate (src, tests, REQUIREMENTS.md)
 crates/obs-queue/     the crate (src, tests, REQUIREMENTS.md)
+crates/obs-export/    the crate (src, tests, REQUIREMENTS.md)
 ```
 
 ## License

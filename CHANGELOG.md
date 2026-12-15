@@ -8,6 +8,20 @@ All notable changes to this project are documented here. Format:
 
 ### Added
 
+- `obs-export`: export path for the observability plane (encoding only, no
+  transport). `export_journey` maps `obs-journey` spans to OTLP-shaped
+  `ResourceSpans` with typed `SpanData` records and serializes OTLP-JSON
+  (JSON only, no protobuf in v1); resource attributes carry the journey
+  counts and disclosure tier (L-4) and span attributes keep queue wait and
+  processing time separate (L-8). `MetricPoint` / `prometheus_text` render
+  metric reads as Prometheus text exposition.
+- `obs-export` law harness (MS-8) property tests for L-1, L-2, L-3, L-4,
+  L-8 in `crates/obs-export/tests/laws.rs`; oracle (`src/oracle.rs`) and
+  differential suite in `crates/obs-export/tests/differential.rs`; golden
+  JSON/text snapshots and escaping tests in
+  `crates/obs-export/tests/semantics.rs`.
+- Wasm lane proof extended to `obs-export`: both wasm targets build and its
+  semantics suite runs under wasmtime.
 - `obs-queue`: queueing decomposition and bounds (ADR-0028 family F1) with
   `QueueSample` triple-timestamp records and the disclosed queue/service
   split (catalog Q-1, L-8), `QueueAggregate` with per-phase counts and shard

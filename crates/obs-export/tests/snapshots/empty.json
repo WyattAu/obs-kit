@@ -1,0 +1,69 @@
+{
+  "resource": {
+    "attributes": [
+      {
+        "key": "obs.journey.queue_count",
+        "value": {
+          "intValue": "0"
+        }
+      },
+      {
+        "key": "obs.journey.regressed",
+        "value": {
+          "intValue": "0"
+        }
+      },
+      {
+        "key": "obs.journey.service_count",
+        "value": {
+          "intValue": "0"
+        }
+      },
+      {
+        "key": "obs.journey.spans",
+        "value": {
+          "intValue": "0"
+        }
+      },
+      {
+        "key": "obs.journey.splittable",
+        "value": {
+          "intValue": "0"
+        }
+      },
+      {
+        "key": "obs.journey.tier",
+        "value": {
+          "stringValue": "under_sampled"
+        }
+      },
+      {
+        "key": "obs.journey.total_count",
+        "value": {
+          "intValue": "0"
+        }
+      },
+      {
+        "key": "obs.journey.unsplittable",
+        "value": {
+          "intValue": "0"
+        }
+      },
+      {
+        "key": "service.name",
+        "value": {
+          "stringValue": "obs-journey"
+        }
+      }
+    ]
+  },
+  "scopeSpans": [
+    {
+      "scope": {
+        "name": "obs-export",
+        "version": "0.1.0"
+      },
+      "spans": []
+    }
+  ]
+}

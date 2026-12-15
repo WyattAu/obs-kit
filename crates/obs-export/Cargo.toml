@@ -1,0 +1,42 @@
+[package]
+name = "obs-export"
+description = "OTLP-JSON span export and Prometheus text metric exposition for the observability plane (encoding only, no transport)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["observability", "opentelemetry", "prometheus", "serialization"]
+categories = ["development-tools::profiling"]
+
+[dependencies]
+obs-journey.workspace = true
+obs-sample.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+# The SLO bridge test builds metric points from real obs-slo reads; it is
+# test-only, so the export path itself stays on obs-sample + obs-journey.
+[dev-dependencies]
+obs-slo.workspace = true
+
+# proptest pulls rusty-fork -> wait-timeout, which does not compile for
+# wasm (io-lanes 2026-12-13): the property suite is a native-only test
+# dependency; the plain semantics tests still run under wasmtime.
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+
+[package.metadata.layers]
+tier = "L2" # depends on obs-journey (L2) and obs-sample (L2); ADR-0027 assigned L1 to the plane, reconciled to the dependency chain like obs-sample and obs-journey
+
+[package.metadata.notes]
+oracle = "src/oracle.rs is the forever-reference for differential testing (MS-9)"
+evidence = "recorded: deterministic serialization of recorded spans and metric reads; no wall-clock claims"

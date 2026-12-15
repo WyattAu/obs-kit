@@ -5,6 +5,7 @@ members = [
     "crates/obs-slo",
     "crates/obs-journey",
     "crates/obs-queue",
+    "crates/obs-export",
 ]
 resolver = "3"
 
@@ -18,10 +19,14 @@ repository = "https://github.com/WyattAu/obs-kit"
 
 [workspace.dependencies]
 ds-ring = "0.2"
+obs-journey = { path = "crates/obs-journey", version = "0.1.0" }
 obs-sample = { path = "crates/obs-sample", version = "0.1.0" }
+obs-slo = { path = "crates/obs-slo", version = "0.1.0" }
 obs-window = { path = "crates/obs-window", version = "0.1.0" }
 percentile-kit = { version = "1.1", default-features = false }
 proptest = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 
 # Estate tier-A lint posture (mirrors ds-kit / os-core).
 [workspace.lints.rust]

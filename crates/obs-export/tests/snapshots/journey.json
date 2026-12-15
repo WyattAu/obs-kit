@@ -1,0 +1,221 @@
+{
+  "resource": {
+    "attributes": [
+      {
+        "key": "obs.journey.queue_count",
+        "value": {
+          "intValue": "2"
+        }
+      },
+      {
+        "key": "obs.journey.regressed",
+        "value": {
+          "intValue": "1"
+        }
+      },
+      {
+        "key": "obs.journey.service_count",
+        "value": {
+          "intValue": "1"
+        }
+      },
+      {
+        "key": "obs.journey.spans",
+        "value": {
+          "intValue": "5"
+        }
+      },
+      {
+        "key": "obs.journey.splittable",
+        "value": {
+          "intValue": "1"
+        }
+      },
+      {
+        "key": "obs.journey.tier",
+        "value": {
+          "stringValue": "under_sampled"
+        }
+      },
+      {
+        "key": "obs.journey.total_count",
+        "value": {
+          "intValue": "2"
+        }
+      },
+      {
+        "key": "obs.journey.unsplittable",
+        "value": {
+          "intValue": "1"
+        }
+      },
+      {
+        "key": "service.name",
+        "value": {
+          "stringValue": "obs-journey"
+        }
+      }
+    ]
+  },
+  "scopeSpans": [
+    {
+      "scope": {
+        "name": "obs-export",
+        "version": "0.1.0"
+      },
+      "spans": [
+        {
+          "traceId": "00000000000000000102030405060708",
+          "spanId": "0000000000000001",
+          "name": "span.1",
+          "startTimeUnixNano": "100",
+          "endTimeUnixNano": "400",
+          "attributes": [
+            {
+              "key": "obs.queue_ns",
+              "value": {
+                "intValue": "50"
+              }
+            },
+            {
+              "key": "obs.regressed",
+              "value": {
+                "boolValue": false
+              }
+            },
+            {
+              "key": "obs.service_ns",
+              "value": {
+                "intValue": "250"
+              }
+            },
+            {
+              "key": "obs.split",
+              "value": {
+                "stringValue": "exact"
+              }
+            },
+            {
+              "key": "obs.total_ns",
+              "value": {
+                "intValue": "300"
+              }
+            }
+          ],
+          "status": {
+            "code": 0
+          }
+        },
+        {
+          "traceId": "00000000000000000102030405060708",
+          "spanId": "0000000000000002",
+          "name": "span.2",
+          "startTimeUnixNano": "0",
+          "endTimeUnixNano": "30",
+          "attributes": [
+            {
+              "key": "obs.regressed",
+              "value": {
+                "boolValue": false
+              }
+            },
+            {
+              "key": "obs.split",
+              "value": {
+                "stringValue": "unsplit"
+              }
+            },
+            {
+              "key": "obs.total_ns",
+              "value": {
+                "intValue": "30"
+              }
+            }
+          ],
+          "status": {
+            "code": 0
+          }
+        },
+        {
+          "traceId": "00000000000000000102030405060708",
+          "spanId": "0000000000000003",
+          "name": "span.3",
+          "startTimeUnixNano": "10",
+          "endTimeUnixNano": "20",
+          "attributes": [
+            {
+              "key": "obs.queue_ns",
+              "value": {
+                "intValue": "10"
+              }
+            },
+            {
+              "key": "obs.regressed",
+              "value": {
+                "boolValue": false
+              }
+            },
+            {
+              "key": "obs.split",
+              "value": {
+                "stringValue": "queue_only"
+              }
+            }
+          ],
+          "status": {
+            "code": 0
+          }
+        },
+        {
+          "traceId": "00000000000000000102030405060708",
+          "spanId": "0000000000000004",
+          "name": "span.4",
+          "startTimeUnixNano": "0",
+          "endTimeUnixNano": "0",
+          "attributes": [
+            {
+              "key": "obs.regressed",
+              "value": {
+                "boolValue": false
+              }
+            },
+            {
+              "key": "obs.split",
+              "value": {
+                "stringValue": "empty"
+              }
+            }
+          ],
+          "status": {
+            "code": 0
+          }
+        },
+        {
+          "traceId": "00000000000000000102030405060708",
+          "spanId": "0000000000000005",
+          "name": "span.5",
+          "startTimeUnixNano": "50",
+          "endTimeUnixNano": "30",
+          "attributes": [
+            {
+              "key": "obs.regressed",
+              "value": {
+                "boolValue": true
+              }
+            },
+            {
+              "key": "obs.split",
+              "value": {
+                "stringValue": "empty"
+              }
+            }
+          ],
+          "status": {
+            "code": 2,
+            "message": "regressed marks"
+          }
+        }
+      ]
+    }
+  ]
+}

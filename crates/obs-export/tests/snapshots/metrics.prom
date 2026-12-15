@@ -1,0 +1,7 @@
+# HELP obs_slo_bad_events_total SLI-failing events recorded.
+# TYPE obs_slo_bad_events_total counter
+obs_slo_bad_events_total{tier="under_sampled",window="fast"} 5
+# HELP obs_slo_burn_rate Burn rate against the allowed error budget.
+# TYPE obs_slo_burn_rate gauge
+obs_slo_burn_rate{window="fast"} 2.5
+obs_slo_burn_rate{window="slow"} NaN
